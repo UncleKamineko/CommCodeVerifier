@@ -288,7 +288,9 @@ public sealed partial class ImCheckViewModel : ObservableObject
             "Папка результатов: " + r.OutputFolder
         };
         if (r.SkippedNoGroup > 0)
-            lines.Add("Пропущено (пустая группа выгрузки или нет кода): " + r.SkippedNoGroup);
+            lines.Add("Пропущено (пустая группа выгрузки): " + r.SkippedNoGroup);
+        if (r.SkippedNoCode > 0)
+            lines.Add("Пропущено (группа указана, нет итогового кода — требуется ручной разбор): " + r.SkippedNoCode);
         if (r.Warnings.Count > 0)
             lines.Add("Замечания: " + string.Join("; ", r.Warnings));
 

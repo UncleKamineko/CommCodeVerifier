@@ -28,6 +28,7 @@ public sealed class ImReport
     public List<string> ScannedFiles { get; } = new();
     public int TotalRows { get; set; }
     public int SkippedNoGroup { get; set; }
+    public int SkippedNoCode { get; set; }
     public int Correct { get; set; }
     public int Wrong { get; set; }
     public int WrongByCode { get; set; }
@@ -214,7 +215,7 @@ public static class ImChecker
                 if (code.Length == 0 ||
                     ServiceValues.Contains(code, StringComparer.OrdinalIgnoreCase))
                 {
-                    report.SkippedNoGroup++;
+                    report.SkippedNoCode++;
                     continue;
                 }
 

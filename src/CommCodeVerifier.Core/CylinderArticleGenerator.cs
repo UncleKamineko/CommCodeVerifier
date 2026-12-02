@@ -32,6 +32,11 @@ public sealed class CylinderArticleGenerator
         "91", "92", "94", "95", "97", "6"
     };
 
+    public const string ArticlePrefix = "SRF10-";
+
+    /// <summary>Префикс сборки на основе цилиндра (флаг «Сборка на основе цилиндра»).</summary>
+    public const string AssemblyArticlePrefix = "SRF05A";
+
     private readonly Dictionary<string, string> _mid;
     private readonly Dictionary<string, string> _dop;
     private readonly Dictionary<int, string> _alenLetters;
@@ -75,11 +80,12 @@ public sealed class CylinderArticleGenerator
 
     public CylinderArticleResult Generate(
         string? input,
-        string? manualAdditionalCode = null)
+        string? manualAdditionalCode = null,
+        bool isAssembly = false)
     {
         try
         {
-            return GenerateCore(input, manualAdditionalCode);
+            return GenerateCore(input, manualAdditionalCode, isAssembly);
         }
         catch (Exception ex) when (
             ex is IOException or InvalidDataException or UnauthorizedAccessException)
@@ -93,7 +99,8 @@ public sealed class CylinderArticleGenerator
 
     private CylinderArticleResult GenerateCore(
         string? input,
-        string? manualAdditionalCode)
+        string? manualAdditionalCode,
+        bool isAssembly)
     {
         if (string.IsNullOrWhiteSpace(input))
         {
@@ -213,7 +220,8 @@ public sealed class CylinderArticleGenerator
         if (needsManual)
             dopCode += manual ?? "**";
 
-        var article = $"SRF10-{mid}-{alen}{execution}{dopCode}";
+        var prefix = isAssembly ? AssemblyArticlePrefix : ArticlePrefix;
+        var article = $"{prefix}{mid}-{alen}{execution}{dopCode}";
         var tail = article[(article.LastIndexOf('-') + 1)..];
         var tailTooLong = tail.Length > 7;
 

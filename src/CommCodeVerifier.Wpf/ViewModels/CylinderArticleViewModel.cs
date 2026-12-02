@@ -24,6 +24,13 @@ public sealed partial class CylinderArticleViewModel : ObservableObject, IResett
     [ObservableProperty]
     private bool _tailTooLong;
 
+    /// <summary>
+    /// «Сборка на основе цилиндра»: меняет префикс артикула.
+    /// Такой же флаг будет у других типов изделия — со своим префиксом в своём генераторе.
+    /// </summary>
+    [ObservableProperty]
+    private bool _isAssembly;
+
 
     /// <summary>
     /// Нормализованный код, в котором отмечены символы, заменённые с кириллицы на латиницу.
@@ -55,6 +62,14 @@ public sealed partial class CylinderArticleViewModel : ObservableObject, IResett
         Article = string.Empty;
         Message = string.Empty;
         TailTooLong = false;
+        IsAssembly = false;
+    }
+
+    // Уже показанный артикул пересчитывается, чтобы префикс не остался от прежнего состояния флага.
+    partial void OnIsAssemblyChanged(bool value)
+    {
+        if (Article.Length > 0)
+            Generate();
     }
 
     partial void OnCommercialCodeChanged(string value)
@@ -100,7 +115,7 @@ public sealed partial class CylinderArticleViewModel : ObservableObject, IResett
                 CylinderArticleGenerator.Load(_services.Settings.Processing);
 
             var result =
-                generator.Generate(CommercialCode, ManualAdditionalCode);
+                generator.Generate(CommercialCode, ManualAdditionalCode, IsAssembly);
 
             Article = result.Article ?? string.Empty;
             Message = result.Message;

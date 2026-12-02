@@ -88,6 +88,14 @@ public class CylinderArticleGeneratorTests
         Assert.Equal("SRF10-8050-090301", result.Article);
     }
 
+    [Fact]
+    public void AssemblyChangesPrefix()
+    {
+        var result = Generator.Value.Generate("40C2L160A0120", isAssembly: true);
+
+        Assert.Equal("SRF05A6266-1202", result.Article);
+    }
+
     [Theory]
     [InlineData("QLSM2A032A010")]
     [InlineData("QLSN2A032A010")]

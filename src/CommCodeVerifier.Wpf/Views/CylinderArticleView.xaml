@@ -19,6 +19,10 @@
                 </GroupBox.Header>
 
                 <StackPanel>
+                    <CheckBox Content="Сборка на основе цилиндра"
+                              IsChecked="{Binding IsAssembly}"
+                              Margin="0,0,0,8" />
+
                     <Grid Margin="0,0,0,8">
                         <TextBox Text="{Binding CommercialCode,
                                                  UpdateSourceTrigger=PropertyChanged}"

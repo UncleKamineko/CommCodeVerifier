@@ -19,6 +19,11 @@ public class ImSingleFileTests
         ws.Cell(2, 3).Value = "Группа";
         ws.Cell(3, 1).Value = "A2";
         ws.Cell(3, 2).Value = "CODE2";
+        ws.Cell(4, 1).Value = "A3";
+        ws.Cell(4, 2).Value = "Пустое значение";
+        ws.Cell(4, 3).Value = "Группа";
+        ws.Cell(5, 1).Value = "A4";
+        ws.Cell(5, 3).Value = "Группа";
         wb.SaveAs(path);
         return path;
     }
@@ -34,6 +39,7 @@ public class ImSingleFileTests
 
         Assert.Equal(1, report.TotalRows);
         Assert.Equal(1, report.SkippedNoGroup);
+        Assert.Equal(2, report.SkippedNoCode);
     }
 
     [Fact]
